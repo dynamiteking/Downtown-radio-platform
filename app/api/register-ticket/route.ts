@@ -120,30 +120,44 @@ export async function POST(request: NextRequest) {
     };
 
     let storageMode: 'supabase' | 'local-fallback' = 'local-fallback';
+    let supabaseError: { message: string; code?: string; details?: string; hint?: string } | null = null;
 
     if (supabase) {
       try {
         const { error } = await supabase
           .from('event_registrations')
-          .insert({
-            event_slug,
-            full_name,
-            email,
-            phone_number,
-            ticket_quantity,
-            ticket_code,
-          });
+          .insert([
+            {
+              event_slug,
+              full_name,
+              email,
+              phone_number,
+              ticket_quantity,
+              ticket_code,
+            },
+          ]);
 
         if (!error) {
           storageMode = 'supabase';
         } else {
-          // Graceful fallback if Supabase table isn't created yet
+          supabaseError = {
+            message: error.message,
+            code: error.code,
+            details: error.details,
+            hint: error.hint,
+          };
           await saveToLocalFallback(savedRecord);
         }
-      } catch {
+      } catch (err: any) {
+        supabaseError = {
+          message: err?.message || 'Unexpected Supabase insert exception',
+        };
         await saveToLocalFallback(savedRecord);
       }
     } else {
+      supabaseError = {
+        message: 'Supabase environment variables are not configured.',
+      };
       await saveToLocalFallback(savedRecord);
     }
 
@@ -151,6 +165,7 @@ export async function POST(request: NextRequest) {
       {
         success: true,
         storage: storageMode,
+        ...(supabaseError ? { supabase_error: supabaseError } : {}),
         registration: {
           ...savedRecord,
           event_title: "The Last Dance '26",
