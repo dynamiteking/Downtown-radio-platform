@@ -39,6 +39,10 @@ export interface SiteConfig {
   socials: {
     handle: string;
     instagram: string;
+    tiktok: string;
+    youtube: string;
+    spotify: string;
+    appleMusic: string;
     twitter: string;
     website: string;
   };
@@ -68,7 +72,11 @@ export const siteConfig: SiteConfig = {
   socials: {
     handle: '@downtownradio.ng',
     instagram: 'https://instagram.com/downtownradio.ng',
-    twitter: 'https://twitter.com/downtownradio_ng',
+    tiktok: 'https://tiktok.com/@downtownradio.ng',
+    youtube: 'https://youtube.com/@downtownradio.ng',
+    spotify: 'https://open.spotify.com/artist/dk-downtown',
+    appleMusic: 'https://music.apple.com/artist/dk-downtown',
+    twitter: 'https://x.com/downtownradio_ng',
     website: 'https://downtownradio.live',
   },
   stats: {
@@ -76,38 +84,38 @@ export const siteConfig: SiteConfig = {
     fanTipsLabel: 'Platform-wide creator tips',
     masterOwnershipKept: '100%',
     masterOwnershipLabel: 'Master & publishing rights retained by artists',
-    upcomingStatus: 'STATUS: TBE',
-    upcomingStatusLabel: 'Upcoming event dates & locations TBE',
+    upcomingStatus: 'DEC 26, 2026',
+    upcomingStatusLabel: 'The Last Dance • Free Registration Open',
     openSlotsCount: '4 Slots',
     openSlotsLabel: 'Open showcase performance slots',
   },
   events: [
     {
-      id: 'event-royal-rave',
-      title: 'Royal Rave Festival',
-      subtitle: 'Downtown Radio Presents: The All-Night Rave Showcase',
-      isVerified: false, // UNVERIFIED: Enforces TBE rule, no flyer image rendered
-      status: 'tbe',
-      date: 'Date: TBE',
-      time: 'Time: TBE',
-      venue: 'Venue: TBE',
-      city: 'Location: TBE',
-      capacity: 'Strict RSVP / TBE Waitlist',
-      flyerUrl: null, // Flyer left off while unverified
-      flyerStatus: 'Flyer: TBE',
-      pitchDeadline: 'Pitch Deadline: TBE',
+      id: 'event-last-dance',
+      title: "The Last Dance '26",
+      subtitle: 'Downtown Radio Presents: End-of-Year Flagship Celebration',
+      isVerified: true,
+      status: 'verified',
+      date: 'DEC 26, 2026',
+      time: '9:00 PM — 4:00 AM',
+      venue: 'Kalakuta Museum, Ikeja',
+      city: 'Lagos',
+      capacity: 'Free Entry • Registration Required',
+      flyerUrl: '/images/last-dance-poster.jpg',
+      flyerStatus: 'Verified Official Poster',
+      pitchDeadline: 'Open Until Dec 20, 2026',
       slotsAvailable: 4,
       description:
-        'Downtown Radio presents the Royal Rave Festival showcase. All dates, locations, and flyers are currently To Be Announced (TBE). Register for official TBE alert notifications and pitch your unreleased music for 4 open performance slots.',
+        "Downtown Radio presents The Last Dance '26 at the iconic Kalakuta Museum, Ikeja. Free entry with mandatory registration — lock in your free digital pass, catch live indie showcases, and experience Lagos nightlife till 4 AM.",
       perks: [
-        'Main Stage Showcase Performance Slot (TBE)',
-        'Multi-angle 4K Festival Recording + Live Audio Master',
-        'VIP Artist Hospitality & Downtown Lounge Access',
+        '4 Open Showcase Performance Slots for Indie Artists',
+        'Multi-angle 4K Event Recording + Live Audio Master',
+        'VIP Artist Hospitality & Backstage Lounge Access',
         'Guaranteed Placement on "Downtown Showcase Selects" Playlist',
-        '₦200,000 Performance Stipend + 100% of Live Fan Tips in Naira',
+        '100% of Live Fan Tips in Naira Paid Direct to Performers',
       ],
-      headliners: ['Lady Donli', 'The Cavemen', 'Downtown Resident DJs'],
-      vibe: 'Golden Glow Lights, Sovereign Sound & All-Night Energy',
+      headliners: ['DK x Nirati Dagwi', 'Lady Donli', 'Downtown Resident DJs'],
+      vibe: 'Kalakuta Heritage Courtyard, High-Voltage Sound System & All-Night Lagos Energy',
       ticketUrl: '/events#ticket-booking-section',
     },
     {

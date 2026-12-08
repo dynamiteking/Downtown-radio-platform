@@ -75,7 +75,7 @@ const TICKET_TIERS: TicketTier[] = [
 ];
 
 export default function TicketBookingSection() {
-  const { addToast } = useStore();
+  const { addToast, setTicketModalOpen } = useStore();
   const mainEvent = siteConfig.events[0];
   const isVerified = isEventVerified(mainEvent);
 
@@ -137,18 +137,72 @@ export default function TicketBookingSection() {
       
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-xs font-bold uppercase tracking-wider text-gold-400 mb-3 shadow-gold-glow">
-          <BellRing className="w-4 h-4 text-gold-400" />
-          <span>OFFICIAL EVENT STATUS: TBE (TO BE ANNOUNCED)</span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-xs font-bold uppercase tracking-wider text-gold-400 mb-3 shadow-gold-glow">
+          <Ticket className="w-4 h-4 text-gold-400" />
+          <span>
+            {isVerified
+              ? `${mainEvent.date} • FREE PASS — REGISTRATION REQUIRED`
+              : 'OFFICIAL EVENT STATUS: TBE (TO BE ANNOUNCED)'}
+          </span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
           {mainEvent.title}
         </h2>
         <p className="text-sm sm:text-base text-zinc-300 mt-2 font-normal">
-          Date: TBE • Location: TBE • Flyer: TBE • Priority Notification Alert List
+          {isVerified
+            ? `${mainEvent.venue}, ${mainEvent.city} • ${mainEvent.time} • Instant Digital QR Entry Pass`
+            : 'Date: TBE • Location: TBE • Flyer: TBE • Priority Notification Alert List'}
         </p>
       </div>
 
+      {isVerified ? (
+        <div className="max-w-4xl mx-auto rounded-3xl p-6 sm:p-8 bg-charcoal-900 border-2 border-gold-500/40 shadow-gold-glow-lg grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-5">
+            {mainEvent.flyerUrl && (
+              <div className="relative aspect-[824/1024] w-full max-w-[300px] mx-auto rounded-2xl overflow-hidden border border-gold-500/40 shadow-xl">
+                <img
+                  src={mainEvent.flyerUrl}
+                  alt={mainEvent.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+          </div>
+          <div className="md:col-span-7 space-y-5 text-left">
+            <div className="space-y-2">
+              <span className="px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                FREE REGISTRATION OPEN
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black text-white">
+                Reserve Your Free Digital Entry Pass
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                {mainEvent.description}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+              <div className="p-3 rounded-2xl bg-charcoal-850 border border-white/5">
+                <span className="text-[10px] text-zinc-500 block uppercase">DATE & TIME</span>
+                <strong className="text-gold-400">{mainEvent.date} • 9PM</strong>
+              </div>
+              <div className="p-3 rounded-2xl bg-charcoal-850 border border-white/5">
+                <span className="text-[10px] text-zinc-500 block uppercase">VENUE</span>
+                <strong className="text-white">{mainEvent.venue}</strong>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setTicketModalOpen(true)}
+              className="w-full py-4 px-6 rounded-2xl font-black text-sm text-charcoal-950 bg-gold-gradient shadow-gold-glow hover:shadow-gold-glow-lg transition-all flex items-center justify-center gap-2"
+            >
+              <Ticket className="w-4 h-4 text-charcoal-950" />
+              <span>Get Free Ticket / Register to Attend</span>
+            </button>
+          </div>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* ========================================================= */}
@@ -424,6 +478,7 @@ export default function TicketBookingSection() {
         </div>
 
       </div>
+      )}
 
     </section>
   );

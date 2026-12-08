@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 
 export default function EventsPitching() {
-  const { events, openPitchModal, pitches } = useStore();
+  const { events, openPitchModal, pitches, setTicketModalOpen } = useStore();
   const [filter, setFilter] = useState<'all' | 'tbe' | 'verified'>('all');
 
   const filteredEvents = events.filter(event => {
@@ -153,7 +153,7 @@ export default function EventsPitching() {
                     </div>
                     <div className="flex items-center gap-1.5 text-amber-300">
                       <Flame className="w-4 h-4" />
-                      <span>Flyer: TBE</span>
+                      <span>{verified ? 'Free Pass Open' : 'Flyer: TBE'}</span>
                     </div>
                   </div>
 
@@ -189,16 +189,26 @@ export default function EventsPitching() {
                   </div>
 
                   <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <button
-                      onClick={() => {
-                        const el = document.getElementById('ticket-booking-section');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
-                      }}
-                      className="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-xs sm:text-sm text-gold-400 bg-charcoal-800 hover:bg-charcoal-700 border border-gold-500/40 hover:border-gold-500 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
-                    >
-                      <BellRing className="w-4 h-4 text-gold-400" />
-                      <span>Get TBE Alert</span>
-                    </button>
+                    {verified ? (
+                      <button
+                        onClick={() => setTicketModalOpen(true)}
+                        className="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-xs sm:text-sm text-gold-400 bg-charcoal-800 hover:bg-charcoal-700 border border-gold-500/40 hover:border-gold-500 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <Ticket className="w-4 h-4 text-gold-400" />
+                        <span>Get Free Ticket</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          const el = document.getElementById('ticket-booking-section');
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="flex-1 sm:flex-initial px-4 py-3 rounded-xl font-bold text-xs sm:text-sm text-gold-400 bg-charcoal-800 hover:bg-charcoal-700 border border-gold-500/40 hover:border-gold-500 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <BellRing className="w-4 h-4 text-gold-400" />
+                        <span>Get TBE Alert</span>
+                      </button>
+                    )}
 
                     <button
                       onClick={() => openPitchModal(event)}

@@ -1,18 +1,18 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Events & Live Showcases (TBE) — Downtown Radio',
+  title: "Events & The Last Dance '26 (Dec 26) — Downtown Radio",
   description:
-    'Upcoming festival showcases, stage pitching, and crowd archives from Downtown Radio. All upcoming event dates, locations, and flyers are currently TBE (To Be Announced).',
+    "Register free for The Last Dance '26 (Dec 26 at Kalakuta Museum, Ikeja), apply for 4 open showcase performance slots, and explore previous Downtown Radio event reels.",
   alternates: {
     canonical: '/events',
   },
   openGraph: {
-    title: 'Events & Live Showcases (TBE) — Downtown Radio',
+    title: "Events & The Last Dance '26 (Dec 26) — Downtown Radio",
     description:
-      'Live showcases, stage pitching, and crowd archives from Downtown Radio. Upcoming event dates, locations, and flyers are currently TBE.',
+      "Register free for The Last Dance '26 (Dec 26 at Kalakuta Museum, Ikeja) or apply for upcoming artist showcase slots.",
     url: '/events',
-    images: ['/images/downtown-radio-logo.jpg'],
+    images: ['/images/last-dance-poster.jpg'],
   },
 };
 

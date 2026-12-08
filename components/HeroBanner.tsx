@@ -20,28 +20,28 @@ import {
 } from 'lucide-react';
 
 export default function HeroBanner() {
-  const { tracks, events, openTippingModal, openPitchModal, setActiveTab } = useStore();
+  const { tracks, events, openTippingModal, openPitchModal, setActiveTab, setTicketModalOpen } = useStore();
   const { currentTrack, isPlaying, playTrack, togglePlay } = useAudio();
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const topTrack = tracks[0]; // "Midnight in Lagos (Rooftop Mix)"
-  const featuredEvent = events[0]; // "Royal Rave Festival"
+  const topTrack = tracks[0];
+  const featuredEvent = events[0]; // "The Last Dance '26"
 
   const slides = [
     {
       id: 'slide-event',
-      badge: 'DOWNTOWN RADIO PRESENTS • STATUS: TBE',
+      badge: 'DEC 26, 2026 • FREE ENTRY — REGISTRATION REQUIRED',
       badgeIcon: <Flame className="w-3.5 h-3.5 text-gold-400" />,
-      title: 'Royal Rave Festival',
-      artist: 'Live Showcase • Status: TBE (To Be Announced)',
-      subtitle: 'The all-night indie & alté celebration. Signature sound systems, electric DJ sets, and intimate performances. Date: TBE • Location: TBE • Flyer: TBE.',
-      image: '/images/gallery/downtown-event-2-rave-crowd.jpg',
-      tag: 'Status: TBE',
-      posterThumb: null,
+      title: "The Last Dance '26",
+      artist: 'Kalakuta Museum, Ikeja • 9:00 PM – 4:00 AM',
+      subtitle: 'Downtown Radio flagship end-of-year celebration. Live DJ sets, indie showcase slots, and electric Lagos nightlife energy. Free pass with mandatory registration.',
+      image: '/images/last-dance-poster.jpg',
+      tag: 'Free Registration Open',
+      posterThumb: '/images/last-dance-poster.jpg',
       stats: [
-        { label: 'Status', value: 'TBE' },
-        { label: 'Date', value: 'TBE' },
-        { label: 'Location', value: 'TBE' },
+        { label: 'Date', value: 'DEC 26' },
+        { label: 'Entry', value: '₦0 (Free)' },
+        { label: 'Venue', value: 'Kalakuta' },
       ],
       actionType: 'event',
       event: featuredEvent,
@@ -197,23 +197,19 @@ export default function HeroBanner() {
           {slide.actionType === 'event' && (
             <>
               <button
-                onClick={() => openPitchModal(featuredEvent)}
+                onClick={() => setTicketModalOpen(true)}
                 className="px-6 py-3.5 rounded-2xl font-black text-sm text-charcoal-950 bg-gold-gradient shadow-gold-glow hover:shadow-gold-glow-lg transition-all duration-300 transform active:scale-95 flex items-center gap-2.5"
               >
-                <Sparkles className="w-5 h-5 fill-charcoal-950" />
-                <span>Pitch for Future Showcase</span>
+                <Ticket className="w-5 h-5 fill-charcoal-950" />
+                <span>Get Free Ticket / Register</span>
               </button>
 
               <button
-                onClick={() => {
-                  const el = document.getElementById('ticket-booking-section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  else setActiveTab('events');
-                }}
+                onClick={() => openPitchModal(featuredEvent)}
                 className="px-5 py-3.5 rounded-2xl font-bold text-sm text-gold-400 bg-charcoal-800/90 hover:bg-charcoal-700 border border-gold-500/40 hover:border-gold-500 transition-all flex items-center gap-2 shadow-sm"
               >
-                <Ticket className="w-4 h-4 text-gold-400" />
-                <span>Event Waitlist & Status (TBA)</span>
+                <Sparkles className="w-4 h-4 text-gold-400" />
+                <span>Apply to Perform (4 Slots)</span>
               </button>
 
               <button

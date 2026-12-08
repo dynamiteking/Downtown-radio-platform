@@ -152,31 +152,31 @@ export const CURRENT_ARTIST: Artist = {
 
 export const INITIAL_EVENTS: EventItem[] = [
   {
-    id: 'event-1',
-    title: 'Royal Rave Festival',
-    subtitle: 'Downtown Radio Presents: The All-Night Rave Showcase',
-    date: 'Date: TBE',
-    time: 'Time: TBE',
-    venue: 'Venue: TBE',
-    city: 'Location: TBE',
-    capacity: 'Strict RSVP / TBE Alert',
-    bannerUrl: '/images/gallery/downtown-event-2-rave-crowd.jpg',
-    flyerUrl: null,
-    flyerStatus: 'Flyer: TBE',
-    isVerified: false,
-    status: 'To Be Announced (TBA)',
-    pitchDeadline: 'Pitch Deadline: TBE',
+    id: 'event-last-dance',
+    title: "The Last Dance '26",
+    subtitle: 'Downtown Radio Presents: End-of-Year Flagship Celebration',
+    date: 'DEC 26, 2026',
+    time: '9:00 PM - 4:00 AM',
+    venue: 'Kalakuta Museum, Ikeja',
+    city: 'Lagos',
+    capacity: 'Free Entry • Registration Required',
+    bannerUrl: '/images/last-dance-poster.jpg',
+    flyerUrl: '/images/last-dance-poster.jpg',
+    flyerStatus: 'Verified Official Poster',
+    isVerified: true,
+    status: 'verified',
+    pitchDeadline: 'Open Until Dec 20, 2026',
     slotsAvailable: 4,
-    description: 'Downtown Radio officially presents the Royal Rave Festival showcase. All event dates, locations, and flyers are currently To Be Announced (TBE). Register for official TBE notification alerts and pitch your unreleased tracks for 4 open performance slots.',
+    description: "Downtown Radio presents The Last Dance '26 at Kalakuta Museum, Ikeja. Free entry — registration required. Register for your instant digital QR pass or apply for 4 open showcase performance slots.",
     perks: [
-      'Main Stage Showcase Performance Slot (TBE)',
-      'Multi-angle 4K Festival Recording + Live Audio Master',
-      'VIP Artist Hospitality, Backstage Pass & Downtown Lounge',
+      '4 Open Showcase Performance Slots for Indie Artists',
+      'Multi-angle 4K Event Recording + Live Audio Master',
+      'VIP Artist Hospitality & Backstage Lounge',
       'Guaranteed Placement on "Downtown Showcase Selects" Playlist',
-      '₦200,000 Performance Stipend + 100% of Live Fan Tips in Naira'
+      '100% of Live Fan Tips in Naira Paid Direct to Performers'
     ],
-    headliners: ['Lady Donli', 'The Cavemen', 'Downtown Resident DJs'],
-    vibe: 'Golden Glow Lights, Mega Bass System & All-Night Energy'
+    headliners: ['DK x Nirati Dagwi', 'Lady Donli', 'Downtown Resident DJs'],
+    vibe: 'Kalakuta Heritage Courtyard, Mega Bass System & All-Night Energy'
   },
   {
     id: 'event-2',

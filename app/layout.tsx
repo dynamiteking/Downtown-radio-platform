@@ -15,6 +15,7 @@ import Floating3DGraphics from '../components/Floating3DGraphics';
 import Footer from '../components/Footer';
 import StructuredData from '../components/StructuredData';
 import PWAInstallPrompt from '../components/PWAInstallPrompt';
+import TicketRegistrationModal from '../components/TicketRegistrationModal';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://downtownradio.live';
 
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     template: '%s | Downtown Radio (101.4 FM WAT)',
   },
   description:
-    'Official platform of Downtown Radio (101.4 FM WAT). Stream uncompressed Alté & Afro-fusion, tip indie artists directly in Naira with 100% payout, distribute music to 20+ global DSPs, and explore upcoming live activations (Showcase Status: TBE).',
+    'Official platform of Downtown Radio (101.4 FM WAT). Register free for The Last Dance \'26 (Dec 26 at Kalakuta Museum, Ikeja), stream uncompressed Alté & Afro-fusion, tip indie artists directly in Naira, and distribute music worldwide.',
   applicationName: 'Downtown Radio',
   authors: [
     { name: 'DK (CEO & Pioneer)', url: `${siteUrl}/about` },
@@ -79,16 +80,16 @@ export const metadata: Metadata = {
     siteName: 'Downtown Radio',
     images: [
       {
+        url: '/images/last-dance-poster.jpg',
+        width: 824,
+        height: 1024,
+        alt: "Downtown Radio Presents The Last Dance '26 — Dec 26 at Kalakuta Museum, Ikeja",
+      },
+      {
         url: '/images/downtown-radio-logo.jpg',
         width: 800,
         height: 800,
         alt: 'Downtown Radio Official Logo',
-      },
-      {
-        url: '/images/atwn/atwn-cover.jpg',
-        width: 1024,
-        height: 1024,
-        alt: 'Downtown Radio Official Master Cover',
       },
     ],
     locale: 'en_NG',
@@ -151,6 +152,7 @@ export default function RootLayout({
             <Footer />
 
             {/* Interactive Modals */}
+            <TicketRegistrationModal />
             <TippingModal />
             <PitchModal />
             <DistributionModal />

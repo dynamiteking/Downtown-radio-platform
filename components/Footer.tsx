@@ -128,8 +128,8 @@ export default function Footer() {
                   href="/events"
                   className="hover:text-gold-400 transition-colors text-gold-400 font-semibold flex items-center gap-1"
                 >
-                  <span>Royal Rave Showcase</span>
-                  <span className="text-[9px] bg-gold-500/20 px-1.5 py-0.2 rounded border border-gold-500/30">TBE</span>
+                  <span>The Last Dance &apos;26</span>
+                  <span className="text-[9px] bg-gold-500/20 px-1.5 py-0.2 rounded border border-gold-500/30">DEC 26</span>
                 </Link>
               </li>
               <li>

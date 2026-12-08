@@ -12,12 +12,7 @@ import NativeAppsBanner from '../../components/NativeAppsBanner';
 import { ArrowLeft, Ticket, Calendar, Sparkles, MapPin, Flame } from 'lucide-react';
 
 export default function EventsPage() {
-  const { openPitchModal, events } = useStore();
-
-  const handleScrollToTickets = () => {
-    const el = document.getElementById('ticket-booking-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const { openPitchModal, events, setTicketModalOpen } = useStore();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 animate-fade-in space-y-16">
@@ -30,13 +25,13 @@ export default function EventsPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-400 hover:text-white bg-charcoal-900 border border-white/10 hover:border-gold-500/40 transition-all shadow-sm"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-gold-400" />
-            <span>Portal Gateway</span>
+            <span>Home</span>
           </Link>
           <span className="text-zinc-600">/</span>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-gold-400">
-              Live Events, Festival Tickets & Performance Pitching
+              Live Events, Free Registration & Performance Pitching
             </span>
           </div>
         </div>
@@ -44,11 +39,11 @@ export default function EventsPage() {
         {/* Quick Actions */}
         <div className="flex items-center gap-2 flex-wrap">
           <button
-            onClick={handleScrollToTickets}
+            onClick={() => setTicketModalOpen(true)}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-charcoal-950 bg-gold-gradient shadow-gold-glow flex items-center gap-1.5 active:scale-95 transition-transform"
           >
             <Ticket className="w-3.5 h-3.5 text-charcoal-950" />
-            <span>🎟️ Event Status & Waitlist (TBA)</span>
+            <span>Get Free Ticket — Last Dance (Dec 26)</span>
           </button>
 
           {events[0] && (
@@ -57,7 +52,7 @@ export default function EventsPage() {
               className="px-3 py-1.5 rounded-xl text-xs font-semibold text-gold-300 hover:text-white bg-charcoal-800 border border-gold-500/30 hover:border-gold-500/60 transition-all flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-              <span>Pitch for 4 Open Slots</span>
+              <span>Apply to Perform (4 Open Slots)</span>
             </button>
           )}
         </div>

@@ -47,24 +47,26 @@ export default function StructuredData() {
   const festivalEventSchema = {
     '@context': 'https://schema.org',
     '@type': 'MusicEvent',
-    '@id': `${baseUrl}/events#royal-rave`,
-    name: 'Royal Rave Festival (Downtown Radio Showcase — Status: TBE)',
-    eventStatus: 'https://schema.org/EventPostponed',
+    '@id': `${baseUrl}/events#last-dance`,
+    name: "Downtown Radio Presents: The Last Dance '26",
+    startDate: '2026-12-26T21:00:00+01:00',
+    endDate: '2026-12-27T04:00:00+01:00',
+    eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
       '@type': 'Place',
-      name: 'To Be Announced (TBE)',
+      name: 'Kalakuta Museum, Ikeja',
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Nigeria',
+        addressLocality: 'Ikeja, Lagos',
         addressCountry: 'NG',
       },
     },
     image: [
-      `${baseUrl}/images/downtown-radio-logo.jpg`,
+      `${baseUrl}/images/last-dance-poster.jpg`,
     ],
     description:
-      'Live showcase and festival experience from Downtown Radio. Dates, locations, and flyers are currently TBE (To Be Announced).',
+      "Downtown Radio presents The Last Dance '26 on December 26, 2026 (9:00 PM — 4:00 AM) at Kalakuta Museum, Ikeja. Free entry with mandatory online registration.",
     organizer: {
       '@type': 'Organization',
       name: 'Downtown Radio',
