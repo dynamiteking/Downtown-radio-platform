@@ -119,53 +119,74 @@ export async function POST(request: NextRequest) {
       created_at: nowIso,
     };
 
-    let storageMode: 'supabase' | 'local-fallback' = 'local-fallback';
-    let supabaseError: { message: string; code?: string; details?: string; hint?: string } | null = null;
+    let storageMode: 'google-sheets' | 'supabase' | 'local-fallback' = 'local-fallback';
+    let sheetsError: string | null = null;
 
-    if (supabase) {
+    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+
+    if (webhookUrl) {
       try {
-        const { error } = await supabase
-          .from('event_registrations')
-          .insert([
-            {
-              event_slug,
-              full_name,
-              email,
-              phone_number,
-              ticket_quantity,
-              ticket_code,
-            },
-          ]);
+        const sheetsResponse = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ticket_code,
+            full_name,
+            email,
+            phone_number,
+            ticket_quantity,
+            event_slug,
+          }),
+          redirect: 'follow',
+        });
 
-        if (!error) {
-          storageMode = 'supabase';
+        if (sheetsResponse.ok) {
+          storageMode = 'google-sheets';
         } else {
-          supabaseError = {
-            message: error.message,
-            code: error.code,
-            details: error.details,
-            hint: error.hint,
-          };
-          await saveToLocalFallback(savedRecord);
+          const responseText = await sheetsResponse.text().catch(() => '');
+          sheetsError = `Google Sheets webhook returned HTTP ${sheetsResponse.status}${responseText ? `: ${responseText.slice(0, 200)}` : ''}`;
         }
       } catch (err: any) {
-        supabaseError = {
-          message: err?.message || 'Unexpected Supabase insert exception',
-        };
-        await saveToLocalFallback(savedRecord);
+        sheetsError = err?.message || 'Google Sheets webhook request failed.';
       }
     } else {
-      supabaseError = {
-        message: 'Supabase environment variables are not configured.',
-      };
-      await saveToLocalFallback(savedRecord);
+      sheetsError = 'GOOGLE_SHEETS_WEBHOOK_URL is not configured.';
+    }
+
+    if (storageMode !== 'google-sheets') {
+      if (supabase) {
+        try {
+          const { error } = await supabase
+            .from('event_registrations')
+            .insert([
+              {
+                event_slug,
+                full_name,
+                email,
+                phone_number,
+                ticket_quantity,
+                ticket_code,
+              },
+            ]);
+
+          if (!error) {
+            storageMode = 'supabase';
+          } else {
+            await saveToLocalFallback(savedRecord);
+          }
+        } catch {
+          await saveToLocalFallback(savedRecord);
+        }
+      } else {
+        await saveToLocalFallback(savedRecord);
+      }
     }
 
     return NextResponse.json(
       {
         success: true,
         storage: storageMode,
-        ...(supabaseError ? { supabase_error: supabaseError } : {}),
+        ...(sheetsError && storageMode !== 'google-sheets' ? { sheets_error: sheetsError } : {}),
         registration: {
           ...savedRecord,
           event_title: "The Last Dance '26",
