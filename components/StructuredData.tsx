@@ -21,7 +21,7 @@ export default function StructuredData() {
       alternateName: 'Dynamite King',
       jobTitle: 'CEO & Pioneer',
       email: 'dynamiteking1@gmail.com',
-      image: `${baseUrl}/images/dk/dk-profile-1.jpg`,
+      image: `${baseUrl}/images/dk/dk-artistic-focus-red.jpg`,
       description:
         'Multi-dimensional creative powerhouse, executive, event host, and creative director shaping African contemporary sound and culture.',
     },
@@ -38,8 +38,11 @@ export default function StructuredData() {
       contactType: 'Executive Office & A&R Submissions',
     },
     sameAs: [
-      'https://instagram.com/downtownfest.ng',
-      'https://twitter.com/downtownradio_ng',
+      'https://instagram.com/downtownradio.ng',
+      'https://tiktok.com/@officialdowntownradio',
+      'https://youtube.com/@officialdowntownradio',
+      'https://open.spotify.com/playlist/4kUNGI5sdDtJugwVjYdtoA',
+      'https://x.com/downtownradio_ng',
       'https://downtownradio.live',
     ],
   };
@@ -51,6 +54,7 @@ export default function StructuredData() {
     name: "Downtown Radio Presents: The Last Dance '26",
     startDate: '2026-12-26T21:00:00+01:00',
     endDate: '2026-12-27T04:00:00+01:00',
+    isAccessibleForFree: true,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
@@ -58,6 +62,7 @@ export default function StructuredData() {
       name: 'Kalakuta Museum, Ikeja',
       address: {
         '@type': 'PostalAddress',
+        streetAddress: 'Kalakuta Museum, Ikeja',
         addressLocality: 'Ikeja, Lagos',
         addressCountry: 'NG',
       },
@@ -75,30 +80,12 @@ export default function StructuredData() {
     offers: [
       {
         '@type': 'Offer',
-        name: 'Early Bird Rooftop Pass',
-        price: '3500',
+        name: "Free Entry Pass (The Last Dance '26)",
+        price: '0',
         priceCurrency: 'NGN',
         availability: 'https://schema.org/InStock',
-        url: `${baseUrl}/events#ticket-booking-section`,
-        validFrom: '2026-10-01',
-      },
-      {
-        '@type': 'Offer',
-        name: 'VIP Palace Deck Pass',
-        price: '12500',
-        priceCurrency: 'NGN',
-        availability: 'https://schema.org/InStock',
-        url: `${baseUrl}/events#ticket-booking-section`,
-        validFrom: '2026-10-01',
-      },
-      {
-        '@type': 'Offer',
-        name: 'Creator All-Access Pass',
-        price: '25000',
-        priceCurrency: 'NGN',
-        availability: 'https://schema.org/InStock',
-        url: `${baseUrl}/events#ticket-booking-section`,
-        validFrom: '2026-10-01',
+        url: `${baseUrl}/events`,
+        validFrom: '2026-12-01',
       },
     ],
     performer: [
@@ -184,10 +171,10 @@ export default function StructuredData() {
       },
       {
         '@type': 'Question',
-        name: 'When and where is the Royal Rave Showcase?',
+        name: "When and where is The Last Dance '26?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Upcoming showcase dates and locations are To Be Announced (TBE). Registration for early priority notice and performance slot pitching is open on the platform.',
+          text: "The Last Dance '26 takes place on December 26, 2026 (9:00 PM – 4:00 AM) at Kalakuta Museum, Ikeja, Lagos. Entry is free with mandatory online registration for an instant QR pass.",
         },
       },
       {
