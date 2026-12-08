@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
 
     if (supabase) {
       try {
-        const { data, error } = await supabase
+        const { error } = await supabase
           .from('event_registrations')
           .insert({
             event_slug,
@@ -132,12 +132,9 @@ export async function POST(request: NextRequest) {
             phone_number,
             ticket_quantity,
             ticket_code,
-          })
-          .select()
-          .single();
+          });
 
-        if (!error && data) {
-          savedRecord = data as EventRegistrationRecord;
+        if (!error) {
           storageMode = 'supabase';
         } else {
           // Graceful fallback if Supabase table isn't created yet
