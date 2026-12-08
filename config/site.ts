@@ -72,9 +72,9 @@ export const siteConfig: SiteConfig = {
   socials: {
     handle: '@downtownradio.ng',
     instagram: 'https://instagram.com/downtownradio.ng',
-    tiktok: 'https://tiktok.com/@downtownradio.ng',
-    youtube: 'https://youtube.com/@downtownradio.ng',
-    spotify: 'https://open.spotify.com/artist/dk-downtown',
+    tiktok: 'https://tiktok.com/@officialdowntownradio',
+    youtube: 'https://youtube.com/@officialdowntownradio',
+    spotify: 'https://open.spotify.com/playlist/4kUNGI5sdDtJugwVjYdtoA?si=ibj7i54qTMe20mEsoxggGg&utm_source=native-share-menu&pi=U3f5FYgNTg2L4&nd=1&dlsi=7816e255ec014180',
     appleMusic: 'https://music.apple.com/artist/dk-downtown',
     twitter: 'https://x.com/downtownradio_ng',
     website: 'https://downtownradio.live',

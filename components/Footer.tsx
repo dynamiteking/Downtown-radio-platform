@@ -86,11 +86,11 @@ export default function Footer() {
                   <Twitter className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://youtube.com/@downtownradio.ng"
+                  href="https://youtube.com/@officialdowntownradio"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-xl bg-charcoal-900 border border-white/5 text-zinc-300 hover:text-gold-400 hover:border-gold-500/40 transition-colors"
-                  title="YouTube: @downtownradio.ng"
+                  title="YouTube: @officialdowntownradio"
                 >
                   <Youtube className="w-4 h-4" />
                 </a>

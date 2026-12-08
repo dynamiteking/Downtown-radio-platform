@@ -529,6 +529,7 @@ export default function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-2xl bg-charcoal-850 hover:bg-charcoal-800 border border-white/10 hover:border-gold-500/50 text-xs font-bold text-white flex items-center justify-center gap-2 transition-all"
+              title="TikTok: @officialdowntownradio"
             >
               <Music2 className="w-4 h-4 text-amber-300" />
               <span>TikTok</span>
@@ -540,6 +541,7 @@ export default function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-2xl bg-charcoal-850 hover:bg-charcoal-800 border border-white/10 hover:border-gold-500/50 text-xs font-bold text-white flex items-center justify-center gap-2 transition-all"
+              title="YouTube: @officialdowntownradio"
             >
               <Youtube className="w-4 h-4 text-rose-400" />
               <span>YouTube</span>
@@ -553,11 +555,46 @@ export default function HomePage() {
               className="px-4 py-2.5 rounded-2xl bg-charcoal-850 hover:bg-charcoal-800 border border-white/10 hover:border-emerald-400/50 text-xs font-bold text-white flex items-center justify-center gap-2 transition-all"
             >
               <Disc className="w-4 h-4 text-emerald-400" />
-              <span>Spotify / Apple</span>
+              <span>Spotify Playlist</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
             </a>
           </div>
         </div>
+
+        {/* Official Spotify Playlist Spotlight ("ROAD TO DOWNTOWN") */}
+        <a
+          href={siteConfig.socials.spotify}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+        >
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-emerald-500/40 group-hover:border-emerald-400 shadow-lg flex-shrink-0 bg-charcoal-800">
+              <img
+                src="/images/road-to-downtown-spotify.jpg"
+                alt="ROAD TO DOWNTOWN (Future *Past *Present) Spotify Playlist Cover"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-black uppercase tracking-widest text-emerald-400">
+                <Disc className="w-3 h-3" />
+                <span>OFFICIAL SPOTIFY PLAYLIST</span>
+              </span>
+              <h3 className="text-base sm:text-lg font-black text-white group-hover:text-emerald-400 transition-colors truncate">
+                ROAD TO DOWNTOWN (Future *Past *Present)
+              </h3>
+              <p className="text-xs text-zinc-400 truncate">
+                Official soundtrack leading into The Last Dance &apos;26
+              </p>
+            </div>
+          </div>
+
+          <span className="px-5 py-2.5 rounded-xl bg-emerald-500/15 group-hover:bg-emerald-500 text-emerald-300 group-hover:text-charcoal-950 border border-emerald-500/40 text-xs font-black transition-all inline-flex items-center justify-center gap-2 flex-shrink-0">
+            <span>Listen on Spotify</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </span>
+        </a>
       </section>
 
       {/* ===================================================================== */}
